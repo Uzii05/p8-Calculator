@@ -1,0 +1,86 @@
+/* Page background */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* Calculator container */
+.calculator {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 18px;
+  width: 320px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Display */
+#display {
+  width: 100%;
+  height: 55px;
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-align: right;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* Button grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Base button style */
+button {
+  padding: 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Active click */
+button:active {
+  transform: scale(0.95);
+}
+
+/* Special buttons */
+button:nth-child(1) { background: #ff5c5c; }   /* C */
+button:nth-child(2) { background: #ff8c42; }   /* DEL */
+button:nth-child(19) { 
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  font-weight: bold;
+} /* = */
+
+/* Scientific buttons (bottom rows) */
+button:nth-child(n+21) {
+  background: rgba(0, 198, 255, 0.25);
+}
+
+/* Operators */
+button[onclick*="+"] ,
+button[onclick*="-"] ,
+button[onclick*="*"] ,
+button[onclick*="/"] {
+  background: rgba(255, 255, 255, 0.2);
+}
